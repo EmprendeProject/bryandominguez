@@ -3,6 +3,7 @@ import App from '../App.jsx'
 import Booking from '../components/Booking.jsx'
 import { Photo, Reveal } from '../components/ui.jsx'
 import { CAN_PREFILL } from '../data/site.js'
+import { HERRAMIENTAS } from '../data/herramientas.js'
 import { ENTREGA, PARA_TI, TALLER, VIDEOS } from '../data/taller.js'
 import tallerEjdlv from '../assets/img/taller-ejdlv.webp'
 import cutSonrisa from '../assets/img/cut-sonrisa.webp'
@@ -186,6 +187,28 @@ function StickyCta() {
   )
 }
 
+// La lista va dos veces para que el movimiento no tenga corte; la copia no se lee en voz alta.
+function Tools() {
+  return (
+    <div className="tk-tools" role="group" aria-label="Herramientas">
+      <div className="tk-tools__track">
+        {[false, true].map((copy) => (
+          <ul key={String(copy)} aria-hidden={copy || undefined}>
+            {HERRAMIENTAS.map((h) => (
+              <li key={h.name} style={{ '--brand': h.color }}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d={h.path} />
+                </svg>
+                {h.name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 const { cupos } = TALLER
 const CUPOS = cupos > 0 ? (cupos === 1 ? 'Solo 1 cupo disponible' : `Solo ${cupos} cupos disponibles`) : ''
 
@@ -231,6 +254,7 @@ export default function Taller() {
             </a>
           </div>
         </div>
+        <Tools />
       </section>
 
       <Testimonials />
