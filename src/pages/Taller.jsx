@@ -4,7 +4,7 @@ import Booking from '../components/Booking.jsx'
 import { Photo, Reveal } from '../components/ui.jsx'
 import { CAN_PREFILL } from '../data/site.js'
 import { ENTREGA, PARA_TI, TALLER, VIDEOS } from '../data/taller.js'
-import cutSerio from '../assets/img/cut-serio.webp'
+import tallerEjdlv from '../assets/img/taller-ejdlv.webp'
 import cutSonrisa from '../assets/img/cut-sonrisa.webp'
 import taller from '../assets/img/taller.webp'
 import tallerTarima from '../assets/img/taller-tarima.webp'
@@ -186,42 +186,38 @@ function StickyCta() {
   )
 }
 
+const { cupos, hora, lugar } = TALLER
+const DETALLE = [hora, lugar].filter(Boolean).join(', ')
+const CUPOS = cupos > 0 ? (cupos === 1 ? 'Solo 1 cupo disponible' : `Solo ${cupos} cupos disponibles`) : ''
+
 export default function Taller() {
   return (
-    <App page="taller" cta="Reservar" solo>
+    <App page="taller" cta="Reservar" notice={CUPOS} solo>
       <section className="tk-hero">
-        <div className="tk-hero__stack" aria-hidden="true">
-          <span>2027</span>
-          <span>2027</span>
-        </div>
-        <img className="tk-hero__cut" src={cutSerio} alt="Retrato de Bryan Domínguez" width="1200" height="1500" fetchPriority="high" />
+        <img
+          className="tk-hero__photo"
+          src={tallerEjdlv}
+          alt="Bryan Domínguez dicta un taller frente a un salón lleno"
+          width="1800"
+          height="1786"
+          fetchPriority="high"
+        />
+        <div className="tk-hero__blur" aria-hidden="true" />
         <div className="tk-hero__fade" aria-hidden="true" />
         <div className="wrap tk-hero__front">
           <p className="mono">Taller con Bryan Domínguez</p>
-          <h1>Crea apps y páginas web</h1>
-          <p className="serif tk-hero__lead">Aprende la habilidad más valorada del 2027.</p>
-          <div className="tk-ticket">
-            <dl>
-              <div>
-                <dt className="mono">Fecha</dt>
-                <dd>
-                  {TALLER.dia} {TALLER.mes}
-                </dd>
-                {TALLER.hora ? <dd className="tk-note">{TALLER.hora}</dd> : <dd><Countdown /></dd>}
-              </div>
-              <div>
-                <dt className="mono">Ciudad</dt>
-                <dd>{TALLER.ciudad}</dd>
-                {TALLER.lugar && <dd className="tk-note">{TALLER.lugar}</dd>}
-              </div>
-              <div>
-                <dt className="mono">Precio</dt>
-                <dd>{TALLER.precio}</dd>
-              </div>
-            </dl>
+          <h1>Crea aplicaciones y páginas web que facturan miles</h1>
+          <p className="serif tk-hero__lead">La habilidad más valorada del 2027</p>
+          <div className="tk-hero__go">
             <a className="btn" href="#contacto">
               Reservar mi cupo
             </a>
+            <p>
+              <strong>
+                {TALLER.fecha} en {TALLER.ciudad}. {TALLER.precio}.
+              </strong>
+              {DETALLE ? <span className="tk-note">{DETALLE}</span> : <Countdown />}
+            </p>
           </div>
         </div>
       </section>

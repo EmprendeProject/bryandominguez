@@ -55,7 +55,39 @@
 }
 
 .nav--solo {
-  min-height: 4.95rem;
+  min-height: calc(4.95rem + var(--cintillo, 0rem));
+}
+
+/* Cintillo sobre la cabecera */
+:root:has(.cintillo) {
+  --cintillo: 2.5rem;
+  scroll-padding-top: calc(5rem + var(--cintillo));
+}
+
+.cintillo {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: var(--cintillo);
+  background: var(--ember);
+  color: var(--black);
+  font: 700 1.15rem/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.cintillo:hover {
+  background: var(--bone);
+}
+
+.nav:has(.cintillo) {
+  padding-top: calc(var(--cintillo) + 1.1rem);
+}
+
+.has-cintillo {
+  padding-top: var(--cintillo);
 }
 
 .nav--solo .nav__cta:hover {
@@ -878,6 +910,18 @@
     margin-top: 1rem;
     font: 600 1.05rem/1.2 var(--body);
     text-transform: none;
+  }
+
+  :root:has(.cintillo) {
+    --cintillo: 2.2rem;
+  }
+
+  .nav--solo {
+    min-height: calc(3.6rem + var(--cintillo, 0rem));
+  }
+
+  .nav:has(.cintillo) {
+    padding-block: calc(var(--cintillo) + 0.6rem) 0.6rem;
   }
 
   /* En móvil ya está la barra de reserva fija abajo. */

@@ -6,6 +6,7 @@ export const TALLER = {
   iso: '2026-12-15',
   ciudad: 'Maracay',
   precio: '$27',
+  cupos: 12, // cintillo de arriba: bájalo a medida que vendas; con 0 no se muestra
   hora: '', // ej. '9:00 a. m. a 4:00 p. m.'
   lugar: '', // ej. 'Hotel Pipo, salón 2'
 }

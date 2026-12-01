@@ -5,123 +5,93 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: max(100svh, 38rem);
+  min-height: calc(max(100svh, 38rem) - var(--cintillo, 0rem));
   display: flex;
   align-items: flex-end;
-  background:
-    radial-gradient(44% 54% at 88% 36%, rgb(210 73 42 / 0.75), transparent 74%),
-    radial-gradient(46% 60% at 58% 30%, rgb(205 188 165 / 0.75), transparent 76%),
-    radial-gradient(46% 50% at 6% 40%, rgb(111 92 79 / 0.5), transparent 75%),
-    var(--black);
+  background: var(--black);
 }
 
-.tk-hero__stack {
+.tk-hero__photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -3;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.12) brightness(0.86);
+}
+
+/* Brillo cálido sobre la foto y desenfoque hacia los bordes */
+.tk-hero::before {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: -3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  --fs: clamp(14rem, min(51vw, 92svh), 60rem);
-  margin-top: calc(var(--fs) * -0.02);
-  font: 700 var(--fs) / 1.02 var(--display);
-  letter-spacing: -0.02em;
-}
-
-.tk-hero__stack span {
-  background: linear-gradient(95deg, rgb(111 92 79 / 0.3) 8%, rgb(52 42 36 / 0.75) 46%, rgb(24 18 16 / 0.82) 70%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.tk-hero__cut {
-  position: absolute;
   z-index: -2;
-  right: 2%;
-  bottom: 0;
-  height: 92%;
-  width: auto;
-  max-width: none;
-  filter: grayscale(1) contrast(1.1);
+  background:
+    radial-gradient(34% 56% at 97% 22%, rgb(210 73 42 / 0.75), transparent 74%),
+    radial-gradient(30% 44% at 34% 26%, rgb(111 92 79 / 0.6), transparent 76%);
+  mix-blend-mode: screen;
 }
 
+.tk-hero__blur,
 .tk-hero__fade {
   position: absolute;
   inset: 0;
+  z-index: -2;
+}
+
+.tk-hero__blur {
+  backdrop-filter: blur(9px);
+  mask-image:
+    linear-gradient(90deg, #000 38%, transparent 54%), linear-gradient(0deg, #000 8%, transparent 42%);
+}
+
+.tk-hero__fade {
   z-index: -1;
   background:
-    linear-gradient(180deg, transparent 40%, rgb(7 7 7 / 0.74) 74%, var(--black) 96%),
-    linear-gradient(90deg, rgb(7 7 7 / 0.62), transparent 56%);
+    linear-gradient(180deg, rgb(7 7 7 / 0.72), transparent 24%, transparent 48%, rgb(7 7 7 / 0.78) 80%, var(--black)),
+    linear-gradient(90deg, var(--black) 28%, rgb(7 7 7 / 0.72) 42%, transparent 60%);
 }
 
 .tk-hero__front {
-  padding-block: 5.5rem clamp(1.25rem, 4svh, 3rem);
+  padding-block: 5.5rem clamp(1.5rem, 6svh, 4.5rem);
 }
 
 .tk-hero h1 {
-  max-width: 6.4em;
+  max-width: 7.1em;
   padding-right: 0.05em;
-  font: 700 min(9.4vw, 14.5svh, 10rem) / 1.27 var(--display);
+  font: 700 min(6.5vw, 13svh, 6.75rem) / 1.25 var(--display);
+  text-wrap: balance;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  background: linear-gradient(105deg, #f8f4ed 20%, #cdc2b5 60%, #9c9085);
+  background: linear-gradient(105deg, #f8f4ed 30%, #cdc2b5 74%, #a89b8e);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
 .tk-hero__lead {
-  margin-block: 0.1rem clamp(1rem, 3svh, 1.75rem);
+  margin-block: 0.2rem clamp(1.25rem, 4svh, 2.25rem);
   font-size: clamp(1.6rem, 2.7vw, 2.5rem);
 }
 
-.tk-ticket {
+.tk-hero__go {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: clamp(1rem, 2vw, 1.5rem) clamp(1.25rem, 2.5vw, 2.25rem);
-  border: 1px solid rgb(236 230 220 / 0.42);
-  border-radius: 1.25rem;
-  background: rgb(7 7 7 / 0.34);
-  backdrop-filter: blur(10px);
+  gap: 1rem 1.75rem;
 }
 
-.tk-ticket dl {
-  display: flex;
-  flex: 1;
-}
-
-.tk-ticket dl > div {
-  flex: 1 1 auto;
-  padding-inline: clamp(1rem, 2.6vw, 2.75rem);
-  border-left: 1px dashed rgb(236 230 220 / 0.4);
-}
-
-.tk-ticket dl > div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.tk-ticket dt {
-  color: var(--sand);
-}
-
-.tk-ticket dd:nth-of-type(1) {
-  font: 700 clamp(2rem, 4.6vw, 4.25rem) / 1.2 var(--display);
-  text-transform: uppercase;
-  white-space: nowrap;
+.tk-hero__go strong {
+  display: block;
+  font-weight: 600;
 }
 
 .tk-note {
   font-size: 0.95rem;
   line-height: 1.4;
   color: var(--bone);
-}
-
-.tk-ticket .btn {
-  flex: none;
 }
 
 /* Testimonios */
@@ -480,70 +450,37 @@
   .tk-me__poster span {
     font-size: 37vw;
   }
-
-  .tk-ticket {
-    flex-direction: column;
-    align-items: stretch;
-  }
 }
 
 @media (max-width: 47rem) {
-  .tk-hero {
+  .tk-hero__photo {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 76%;
+    object-position: 36% 50%;
+  }
+
+  .tk-hero::before {
     background:
-      radial-gradient(70% 34% at 92% 34%, rgb(210 73 42 / 0.8), transparent 76%),
-      radial-gradient(80% 36% at 30% 22%, rgb(205 188 165 / 0.7), transparent 78%), var(--black);
+      radial-gradient(64% 30% at 100% 22%, rgb(210 73 42 / 0.75), transparent 76%),
+      radial-gradient(60% 26% at 0% 30%, rgb(111 92 79 / 0.55), transparent 78%);
   }
 
-  .tk-hero__stack {
-    --fs: 53vw;
-    margin-top: calc(var(--fs) * 0.02);
-  }
-
-  .tk-hero__cut {
-    top: 9%;
-    right: auto;
-    bottom: auto;
-    left: 46%;
-    height: auto;
-    width: 118%;
-    transform: translateX(-50%);
+  .tk-hero__blur {
+    mask-image: linear-gradient(0deg, #000 46%, transparent 60%);
   }
 
   .tk-hero__fade {
-    background: linear-gradient(180deg, transparent 26%, rgb(7 7 7 / 0.72) 48%, var(--black) 68%);
+    background: linear-gradient(180deg, rgb(7 7 7 / 0.6), transparent 18%, transparent 34%, rgb(7 7 7 / 0.8) 54%, var(--black) 72%);
   }
 
   .tk-hero h1 {
-    font-size: 17.5vw;
+    max-width: 8.1em;
+    font-size: 12.6vw;
   }
 
-  .tk-ticket {
-    padding: 1rem 1rem 1.1rem;
-  }
-
-  .tk-ticket dl {
-    justify-content: space-between;
-  }
-
-  .tk-ticket dl > div {
-    flex: 0 1 auto;
-    padding-inline: 0.8rem 0;
-  }
-
-  .tk-ticket dd:nth-of-type(1) {
-    font-size: clamp(1.45rem, 7vw, 1.85rem);
-  }
-
-  .tk-ticket dl > div:first-child {
-    padding-right: 0.75rem;
-  }
-
-  .tk-ticket .tk-note {
-    font-size: 0.8125rem;
-  }
-
-  .tk-ticket dd > .tk-note {
-    white-space: nowrap;
+  .tk-hero__go .btn {
+    width: 100%;
   }
 
   .tk-photos {
@@ -614,6 +551,29 @@
 
   .tk-sticky .btn {
     min-height: 2.9rem;
+  }
+}
+
+/* Móviles bajos: sin la línea superior, que caería sobre la foto */
+@media (max-width: 47rem) and (max-height: 44rem) {
+  .tk-hero__front > .mono {
+    display: none;
+  }
+
+  .tk-hero__front {
+    padding-bottom: 1.25rem;
+  }
+
+  .tk-hero__lead {
+    margin-bottom: 1rem;
+  }
+
+  .tk-hero h1 {
+    font-size: 11.4vw;
+  }
+
+  .tk-hero__go {
+    gap: 0.75rem;
   }
 }
 

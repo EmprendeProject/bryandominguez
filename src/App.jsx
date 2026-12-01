@@ -68,10 +68,15 @@ function Nav({ page, cta }) {
 }
 
 // Cabecera sin menú ni enlaces a otras páginas: solo el botón que baja al formulario.
-function SoloNav({ cta }) {
+function SoloNav({ cta, notice }) {
   const scrolled = useScrolled()
   return (
     <header className={`nav nav--solo ${scrolled ? 'is-scrolled' : ''}`}>
+      {notice && (
+        <a className="cintillo" href="#contacto">
+          {notice}
+        </a>
+      )}
       <span className="nav__brand">Bryan Domínguez</span>
       <a className="nav__cta" href="#contacto">
         {cta}
@@ -117,14 +122,17 @@ function Footer() {
 }
 
 // `solo`: página de venta sin salidas (sin menú, redes ni enlaces en el pie).
-export default function App({ page, cta = 'Contacto', solo = false, children }) {
+// `notice`: texto del cintillo sobre la cabecera (solo en páginas `solo`).
+export default function App({ page, cta = 'Contacto', solo = false, notice = '', children }) {
   return (
     <>
       <a className="skip" href="#contenido">
         Saltar al contenido
       </a>
-      {solo ? <SoloNav cta={cta} /> : <Nav page={page} cta={cta} />}
-      <main id="contenido">{children}</main>
+      {solo ? <SoloNav cta={cta} notice={notice} /> : <Nav page={page} cta={cta} />}
+      <main id="contenido" className={solo && notice ? 'has-cintillo' : undefined}>
+        {children}
+      </main>
       {solo ? <SoloFooter /> : <Footer />}
       <div className="grain" aria-hidden="true" />
     </>
