@@ -54,6 +54,15 @@
   font: 500 1rem var(--body);
 }
 
+.nav--solo {
+  min-height: 4.95rem;
+}
+
+.nav--solo .nav__cta:hover {
+  background: var(--bone);
+  color: var(--black);
+}
+
 /* Portada tipo afiche */
 .hero,
 .stage {
@@ -784,6 +793,10 @@
   color: var(--muted);
 }
 
+.footer--solo .footer__legal {
+  grid-column: auto;
+}
+
 /* Pantallas bajas: sin microtexto para que nada se encime */
 @media (max-height: 48rem) {
   .micro {
@@ -865,6 +878,11 @@
     margin-top: 1rem;
     font: 600 1.05rem/1.2 var(--body);
     text-transform: none;
+  }
+
+  /* En móvil ya está la barra de reserva fija abajo. */
+  .nav--solo .nav__cta {
+    display: none;
   }
 
   .hero__stack {

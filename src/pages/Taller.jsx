@@ -12,6 +12,7 @@ import audiencia from '../assets/img/audiencia.webp'
 import soldOut from '../assets/img/sold-out.webp'
 import charla from '../assets/img/charla-escenario.webp'
 import charlaPerfil from '../assets/img/charla-perfil.webp'
+import certificado from '../assets/img/certificado.webp'
 
 const CREDITS = [
   'Creador de ECOM, el evento más grande de negocios digitales de Venezuela',
@@ -187,7 +188,7 @@ function StickyCta() {
 
 export default function Taller() {
   return (
-    <App page="taller" cta="Reservar">
+    <App page="taller" cta="Reservar" solo>
       <section className="tk-hero">
         <div className="tk-hero__stack" aria-hidden="true">
           <span>2027</span>
@@ -283,6 +284,27 @@ export default function Taller() {
             </Reveal>
           ))}
         </ul>
+      </section>
+
+      <section className="tk-cert" aria-labelledby="cert-title">
+        <div className="wrap">
+          <Reveal className="tk-cert__head">
+            <h2 className="display" id="cert-title">
+              Sales con certificado
+            </h2>
+            <p>Al asistir al taller recibes un certificado de participación a tu nombre.</p>
+          </Reveal>
+          <Reveal className="tk-cert__paper">
+            <img
+              src={certificado}
+              width="1491"
+              height="712"
+              alt="Certificado de participación del workshop IA Master, con el espacio para el nombre del asistente"
+              loading="lazy"
+              decoding="async"
+            />
+          </Reveal>
+        </div>
       </section>
 
       <section className="contact tk-cta" id="contacto">

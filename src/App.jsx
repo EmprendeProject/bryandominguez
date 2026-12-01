@@ -11,8 +11,7 @@ const LINKS = [
 
 const YEAR = new Date().getFullYear()
 
-function Nav({ page, cta }) {
-  const [open, setOpen] = useState(false)
+function useScrolled() {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -21,6 +20,13 @@ function Nav({ page, cta }) {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  return scrolled
+}
+
+function Nav({ page, cta }) {
+  const [open, setOpen] = useState(false)
+  const scrolled = useScrolled()
 
   useEffect(() => {
     if (!open) return
@@ -61,6 +67,30 @@ function Nav({ page, cta }) {
   )
 }
 
+// Cabecera sin menú ni enlaces a otras páginas: solo el botón que baja al formulario.
+function SoloNav({ cta }) {
+  const scrolled = useScrolled()
+  return (
+    <header className={`nav nav--solo ${scrolled ? 'is-scrolled' : ''}`}>
+      <span className="nav__brand">Bryan Domínguez</span>
+      <a className="nav__cta" href="#contacto">
+        {cta}
+      </a>
+    </header>
+  )
+}
+
+function SoloFooter() {
+  return (
+    <footer className="footer footer--solo">
+      <p className="footer__sign" aria-hidden="true">
+        Bryan Domínguez
+      </p>
+      <p className="mono footer__legal">© {YEAR} Bryan Domínguez. Venezuela.</p>
+    </footer>
+  )
+}
+
 function Footer() {
   return (
     <footer className="footer">
@@ -86,15 +116,16 @@ function Footer() {
   )
 }
 
-export default function App({ page, cta = 'Contacto', children }) {
+// `solo`: página de venta sin salidas (sin menú, redes ni enlaces en el pie).
+export default function App({ page, cta = 'Contacto', solo = false, children }) {
   return (
     <>
       <a className="skip" href="#contenido">
         Saltar al contenido
       </a>
-      <Nav page={page} cta={cta} />
+      {solo ? <SoloNav cta={cta} /> : <Nav page={page} cta={cta} />}
       <main id="contenido">{children}</main>
-      <Footer />
+      {solo ? <SoloFooter /> : <Footer />}
       <div className="grain" aria-hidden="true" />
     </>
   )
