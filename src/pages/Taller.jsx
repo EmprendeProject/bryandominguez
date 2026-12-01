@@ -186,8 +186,7 @@ function StickyCta() {
   )
 }
 
-const { cupos, hora, lugar } = TALLER
-const DETALLE = [hora, lugar].filter(Boolean).join(', ')
+const { cupos } = TALLER
 const CUPOS = cupos > 0 ? (cupos === 1 ? 'Solo 1 cupo disponible' : `Solo ${cupos} cupos disponibles`) : ''
 
 export default function Taller() {
@@ -206,18 +205,30 @@ export default function Taller() {
         <div className="tk-hero__fade" aria-hidden="true" />
         <div className="wrap tk-hero__front">
           <p className="mono">Taller con Bryan Domínguez</p>
-          <h1>Crea aplicaciones y páginas web que facturan miles</h1>
+          <h1>Crea aplicaciones y páginas web que facturan mile$</h1>
           <p className="serif tk-hero__lead">La habilidad más valorada del 2027</p>
-          <div className="tk-hero__go">
+          <div className="tk-ticket">
+            <dl>
+              <div>
+                <dt className="mono">Fecha</dt>
+                <dd>
+                  {TALLER.dia} {TALLER.mes}
+                </dd>
+                {TALLER.hora ? <dd className="tk-note">{TALLER.hora}</dd> : <dd><Countdown /></dd>}
+              </div>
+              <div>
+                <dt className="mono">Ciudad</dt>
+                <dd>{TALLER.ciudad}</dd>
+                {TALLER.lugar && <dd className="tk-note">{TALLER.lugar}</dd>}
+              </div>
+              <div>
+                <dt className="mono">Precio</dt>
+                <dd>{TALLER.precio}</dd>
+              </div>
+            </dl>
             <a className="btn" href="#contacto">
               Reservar mi cupo
             </a>
-            <p>
-              <strong>
-                {TALLER.fecha} en {TALLER.ciudad}. {TALLER.precio}.
-              </strong>
-              {DETALLE ? <span className="tk-note">{DETALLE}</span> : <Countdown />}
-            </p>
           </div>
         </div>
       </section>
