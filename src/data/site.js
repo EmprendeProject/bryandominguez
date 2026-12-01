@@ -1,4 +1,4 @@
-// Datos del sitio. Lo que cambies aquí se actualiza en las 3 páginas.
+// Datos del sitio. Lo que cambies aquí se actualiza en todas las páginas.
 export const SITE = {
   followers: '130K',
 

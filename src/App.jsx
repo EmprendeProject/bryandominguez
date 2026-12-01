@@ -6,11 +6,12 @@ const LINKS = [
   { id: 'home', label: 'Inicio', href: './index.html' },
   { id: 'media-kit', label: 'Media kit', href: './media-kit.html' },
   { id: 'speaker', label: 'Speaker', href: './speaker.html' },
+  { id: 'taller', label: 'Taller', href: './taller.html' },
 ]
 
 const YEAR = new Date().getFullYear()
 
-function Nav({ page }) {
+function Nav({ page, cta }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -53,7 +54,7 @@ function Nav({ page }) {
           </a>
         ))}
         <a className="nav__cta" href="#contacto" onClick={() => setOpen(false)}>
-          Contacto
+          {cta}
         </a>
       </nav>
     </header>
@@ -85,13 +86,13 @@ function Footer() {
   )
 }
 
-export default function App({ page, children }) {
+export default function App({ page, cta = 'Contacto', children }) {
   return (
     <>
       <a className="skip" href="#contenido">
         Saltar al contenido
       </a>
-      <Nav page={page} />
+      <Nav page={page} cta={cta} />
       <main id="contenido">{children}</main>
       <Footer />
       <div className="grain" aria-hidden="true" />
