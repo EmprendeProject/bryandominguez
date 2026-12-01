@@ -22,6 +22,7 @@ npm run preview  # revisar el resultado de build
 
 - **Redes, seguidores, WhatsApp y correo:** `src/data/site.js`. Si WhatsApp y correo están vacíos, el contacto va por Instagram.
 - **Taller (fecha, hora, lugar, precio y textos):** `src/data/taller.js`.
+- **Logos de herramientas del taller:** `src/data/herramientas.js`.
 - **Videos de testimonios:** se ponen en `src/assets/videos/` y aparecen solos.
 - **Textos, temas y formatos:** `src/pages/`.
 - **Colores y tipografías:** variables al inicio de `src/index.css`.

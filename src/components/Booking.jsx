@@ -5,7 +5,7 @@ import { CAN_PREFILL, CHANNEL, contactUrl } from '../data/site.js'
  * Formulario sin backend: arma el mensaje y abre el canal de contacto.
  * Con Instagram (que no permite prellenar) copia el mensaje para pegarlo en el chat.
  */
-export default function Booking({ intro, fields, subject, action }) {
+export default function Booking({ intro, fields, subject }) {
   const [status, setStatus] = useState('')
   const [draft, setDraft] = useState('')
 
@@ -59,7 +59,7 @@ export default function Booking({ intro, fields, subject, action }) {
       ))}
       <div className="booking__end is-wide">
         <button type="submit" className="btn">
-          {action || (CAN_PREFILL ? `Enviar por ${CHANNEL}` : 'Copiar mensaje y abrir Instagram')}
+          {CAN_PREFILL ? `Enviar por ${CHANNEL}` : 'Copiar mensaje y abrir Instagram'}
         </button>
         <p role="status">{status}</p>
       </div>

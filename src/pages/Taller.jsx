@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import App from '../App.jsx'
-import Booking from '../components/Booking.jsx'
 import { Photo, Reveal } from '../components/ui.jsx'
-import { CAN_PREFILL } from '../data/site.js'
+import { CHANNEL, contactUrl } from '../data/site.js'
 import { HERRAMIENTAS } from '../data/herramientas.js'
 import { ENTREGA, PARA_TI, TALLER, VIDEOS } from '../data/taller.js'
 import tallerEjdlv from '../assets/img/taller-ejdlv.webp'
@@ -21,17 +20,6 @@ const CREDITS = [
   'Creador de la metodología Empresario 23X',
   'Empresario en negocios retail y negocios digitales',
   'Licenciado en Comunicación',
-]
-
-const FIELDS = [
-  { name: 'nombre', label: 'Nombre', required: true, autoComplete: 'name' },
-  { name: 'telefono', label: 'Teléfono', type: 'tel', required: true, autoComplete: 'tel' },
-  {
-    name: 'proyecto',
-    label: '¿Qué quieres crear?',
-    wide: true,
-    options: ['Una página web', 'Una aplicación', 'Las dos', 'Todavía no lo sé'],
-  },
 ]
 
 const ICONS = {
@@ -209,6 +197,12 @@ function Tools() {
   )
 }
 
+// Con WhatsApp o correo en site.js, el mensaje ya va escrito; si no, se abre el chat de Instagram.
+const RESERVA = contactUrl(
+  `Hola Bryan, quiero reservar mi cupo en el taller del ${TALLER.fecha} en ${TALLER.ciudad}.`,
+  'Reserva del taller',
+)
+
 const { cupos } = TALLER
 const CUPOS = cupos > 0 ? (cupos === 1 ? 'Solo 1 cupo disponible' : `Solo ${cupos} cupos disponibles`) : ''
 
@@ -342,24 +336,15 @@ export default function Taller() {
         <div className="tk-cta__bg" aria-hidden="true">
           {TALLER.dia} {TALLER.mes}
         </div>
-        <Reveal className="wrap contact__in contact__in--form">
-          <div>
-            <h2 className="display">Reserva tu cupo</h2>
-            <p>
-              {TALLER.fecha} en {TALLER.ciudad}. {TALLER.precio}.
-            </p>
-            <p>
-              {CAN_PREFILL
-                ? 'Completa tus datos y te respondo con los pasos para pagar.'
-                : 'Al reservar copiamos tu mensaje y abrimos mi chat de Instagram. Pégalo ahí y te respondo con los pasos para pagar.'}
-            </p>
-          </div>
-          <Booking
-            intro={`Hola Bryan, quiero reservar mi cupo en el taller del ${TALLER.fecha} en ${TALLER.ciudad}.`}
-            subject="Reserva del taller"
-            action="Reservar mi cupo"
-            fields={FIELDS}
-          />
+        <Reveal className="wrap contact__in">
+          <h2 className="display">Reserva tu cupo</h2>
+          <p className="serif tk-cta__facts">
+            {TALLER.fecha} en {TALLER.ciudad}. {TALLER.precio}.
+          </p>
+          <a className="btn tk-cta__btn" href={RESERVA} target="_blank" rel="noreferrer">
+            Reservar mi cupo
+          </a>
+          <p>Escríbeme por {CHANNEL} y te respondo con los pasos para pagar.</p>
         </Reveal>
       </section>
 
