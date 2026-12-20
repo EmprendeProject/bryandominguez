@@ -165,7 +165,7 @@ function StickyCta() {
       <p>
         <strong>{TALLER.precio}</strong>
         <span>
-          {TALLER.dia} {TALLER.mes.toLowerCase()}, {TALLER.ciudad}
+          {TALLER.dia} {TALLER.mes.toLowerCase()}{TALLER.fechaTentativa ? ' (tentativa)' : ''}, {TALLER.ciudad}
         </span>
       </p>
       <a className="btn" href="#contacto">
@@ -199,7 +199,7 @@ function Tools() {
 
 // Con WhatsApp o correo en site.js, el mensaje ya va escrito; si no, se abre el chat de Instagram.
 const RESERVA = contactUrl(
-  `Hola Bryan, quiero reservar mi cupo en el taller del ${TALLER.fecha} en ${TALLER.ciudad}.`,
+  `Hola Bryan, quiero ${TALLER.fechaTentativa ? 'consultar por un cupo' : 'reservar mi cupo'} en el taller del ${TALLER.fecha} en ${TALLER.ciudad}${TALLER.fechaTentativa ? ' (fecha tentativa)' : ''}.`,
   'Reserva del taller',
 )
 
@@ -231,7 +231,7 @@ export default function Taller() {
                 <dd>
                   {TALLER.dia} {TALLER.mes}
                 </dd>
-                {TALLER.hora ? <dd className="tk-note">{TALLER.hora}</dd> : <dd><Countdown /></dd>}
+                {TALLER.fechaTentativa ? <dd className="tk-note">Fecha tentativa</dd> : TALLER.hora ? <dd className="tk-note">{TALLER.hora}</dd> : <dd><Countdown /></dd>}
               </div>
               <div>
                 <dt className="mono">Ciudad</dt>
@@ -339,7 +339,7 @@ export default function Taller() {
         <Reveal className="wrap contact__in">
           <h2 className="display">Reserva tu cupo</h2>
           <p className="serif tk-cta__facts">
-            {TALLER.fecha} en {TALLER.ciudad}. {TALLER.precio}.
+            {TALLER.fechaTentativa ? 'Fecha tentativa: ' : ''}{TALLER.fecha} en {TALLER.ciudad}. {TALLER.precio}.
           </p>
           <a className="btn tk-cta__btn" href={RESERVA} target="_blank" rel="noreferrer">
             Reservar mi cupo

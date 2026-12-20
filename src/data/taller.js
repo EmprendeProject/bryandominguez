@@ -1,9 +1,10 @@
 // Datos del taller. Lo que dejes vacío ('') no se muestra en la página.
 export const TALLER = {
-  dia: '15',
-  mes: 'Dic',
-  fecha: '15 de diciembre',
-  iso: '2026-12-15',
+  dia: '16',
+  mes: 'Ene',
+  fecha: '16 de enero de 2027',
+  iso: '2027-01-16',
+  fechaTentativa: true,
   ciudad: 'Maracay',
   precio: '$27',
   cupos: 12, // cintillo de arriba: bájalo a medida que vendas; con 0 no se muestra
@@ -16,7 +17,7 @@ export const PARA_TI = [
   'Tienes una idea de aplicación y no sabes por dónde empezar.',
   'Quieres ofrecer páginas y aplicaciones como servicio.',
   'Creas contenido o trabajas en marketing y quieres construir lo que promocionas.',
-  'Quieres llegar al 2027 con una habilidad que el mercado está pidiendo.',
+  'Quieres aprender en 2027 una habilidad que el mercado está pidiendo.',
 ]
 
 // Lo que se lleva el asistente. Confirma cada punto antes de vender: es una promesa al comprador.
